@@ -4,7 +4,8 @@
 if [ -d "$GITHUB_WORKSPACE/files" ]; then
 	mkdir -p ./files
 	cp -a "$GITHUB_WORKSPACE/files/." ./files/
-	# 统一转换行尾 & 给脚本加执行位
 	find ./files -type f -exec dos2unix {} \; 2>/dev/null
-	chmod +x ./files/etc/init.d/* ./files/etc/uci-defaults/* ./files/usr/bin/*.sh 2>/dev/null
+	# 给脚本加执行位（只处理确实存在的文件，避免 chmod 找不到文件返回非 0）
+	find ./files -type f \( -path '*/etc/init.d/*' -o -path '*/etc/uci-defaults/*' -o -path '*/usr/bin/*' \) -exec chmod +x {} + 2>/dev/null
 fi
+true

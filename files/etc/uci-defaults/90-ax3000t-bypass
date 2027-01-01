@@ -1,0 +1,29 @@
+#!/bin/sh
+# 小米 AX3000T 旁路由模式初始化（首次开机执行）
+#   LAN 10.10.0.100/16，网关/DNS 指主路由 10.10.0.1
+#   关闭 LAN DHCP / RA（IP 由主路由 10.10.0.1 分配）
+#   wan 口并入 br-lan（4 个网口都当 LAN 用），删除 wan 接口
+
+# --- LAN 静态地址 + 网关/DNS ---
+uci set network.lan.proto='static'
+uci set network.lan.ipaddr='10.10.0.100'
+uci set network.lan.netmask='255.255.0.0'
+uci set network.lan.gateway='10.10.0.1'
+uci set network.lan.dns='10.10.0.1'
+
+# --- 关闭 DHCP / IPv6 RA（旁路由由主路由分配 IP）---
+uci set dhcp.lan.ignore='1'
+uci set dhcp.lan.dhcpv6='disabled'
+uci set dhcp.lan.ra='disabled'
+
+# --- wan 口并入 br-lan，删除 wan 接口 ---
+for sec in $(uci -q show network 2>/dev/null | sed -n "s/^network\.\([^.]*\)\.name='br-lan'$/\1/p"); do
+	uci -q del_list "network.${sec}.ports=wan"
+	uci add_list "network.${sec}.ports=wan"
+done
+uci -q delete network.wan
+uci -q delete network.wan6
+
+uci -q commit network
+uci -q commit dhcp
+exit 0

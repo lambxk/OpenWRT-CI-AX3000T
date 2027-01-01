@@ -2,6 +2,12 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 VIKINGYFY
 
+# ===== 小米 AX3000T 旁路由：覆盖 MTK-ALL 工作流里的通用默认值 =====
+WRT_IP='10.10.0.100'
+WRT_SSID='YY'
+WRT_WORD='123456787'
+WRT_NAME='AX3000T'
+
 #移除luci-app-attendedsysupgrade
 find ./feeds/luci/collections/ -type f -name "Makefile" -exec sed -i "/attendedsysupgrade/d" {} +
 #修改默认主题
@@ -21,6 +27,8 @@ done
 CFG_FILE="./package/base-files/files/bin/config_generate"
 #修改默认IP地址
 sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $CFG_FILE
+#修改默认子网掩码为 255.255.0.0（10.10.0.0/16）
+sed -i 's/255\.255\.255\.0/255.255.0.0/g' $CFG_FILE
 #修改默认主机名
 sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
 

@@ -101,8 +101,7 @@ UPDATE_PACKAGE "h5000m-netmode" "LianXia233/luci-app-h5000m-netmode" "main"
 UPDATE_PACKAGE "mt5700" "LianXia233/luci-app-mt5700" "main"
 UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
-# AX3000T 旁路由用不到 qmodem-generic，且该仓库在 CI runner 上 git clone 会失败，先跳过
-# UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
+UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 
 # Migrate both imported packages and the real feed directories behind package/feeds.
 MIGRATE_RUST_PACKAGE_HELPERS() {

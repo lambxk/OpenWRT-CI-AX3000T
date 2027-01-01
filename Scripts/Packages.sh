@@ -32,7 +32,20 @@ UPDATE_PACKAGE() {
 	done
 
 	# 克隆 GitHub 仓库
-	git clone --depth=1 --single-branch --branch $PKG_BRANCH "https://github.com/$PKG_REPO.git" $REPO_PATH
+	local CLONE_OK=0
+	for i in 1 2 3; do
+		if git clone --depth=1 --single-branch --branch $PKG_BRANCH "https://github.com/$PKG_REPO.git" $REPO_PATH; then
+			CLONE_OK=1
+			break
+		fi
+		echo "WARNING: clone failed ($i/3): $PKG_REPO"
+		rm -rf "$REPO_PATH"
+		sleep 5
+	done
+	if [ "$CLONE_OK" != "1" ]; then
+		echo "WARNING: skip package $PKG_REPO (clone failed 3 times)"
+		return 0
+	fi
 
 	# 处理克隆的仓库
 	if [[ "$PKG_SPECIAL" == "pkg" ]]; then

@@ -1,65 +1,17 @@
-# 高质量<免费>交流群
+# OpenWRT-CI-AX3000T
 
-[IPQ技术讨论群](https://qm.qq.com/q/v7nMhzB4oU)
+小米 AX3000T（MT7981 / mediatek filogic）ImmortalWrt 云编译仓库，**旁路由模式**。
 
-# 高质量<付费>中转站
+- 上游源码：https://github.com/VIKINGYFY/immortalwrt （分支 `owrt`）
+- 工作流：`MTK-ALL`（手动触发 `workflow_dispatch`），只编 `xiaomi_mi-router-ax3000t-stock` 与 `xiaomi_mi-router-ax3000t-ubootmod` 两个设备
+- 默认参数（在 `Scripts/Settings.sh` 顶部覆盖）：LAN `10.10.0.100/16`、主机名 `AX3000T`、WiFi `YY` / `123456787`
 
-[Krill-Code](https://www.krill-code.com/register?invite=959NHQCZGT)
+## 旁路由默认配置
 
-# 自用修改版插件
+首次开机由 `files/etc/uci-defaults/90-ax3000t-bypass` 写入：
 
-https://github.com/VIKINGYFY/packages.git
+- LAN 静态 `10.10.0.100/16`，网关/DNS `10.10.0.1`（主路由）
+- 关闭 LAN DHCP / DHCPv6 / RA（IP 由主路由分配）
+- `wan` 口并入 `br-lan`（4 个网口都当 LAN），删除 `wan` 接口
 
-# OpenWRT-CI
-
-官方版：
-
-https://github.com/immortalwrt/immortalwrt.git
-
-自用版：
-
-https://github.com/VIKINGYFY/immortalwrt.git
-
-# U-BOOT
-
-高通版-沉心：
-
-https://github.com/chenxin527/uboot-qsdk12.5-build.git
-
-高通版-小猪：
-
-https://github.com/1980490718/u-boot-2016.git
-
-联发科-全新版：
-
-https://github.com/VIKINGYFY/UBOOT-CI/releases
-
-联发科-官方版：
-
-https://drive.wrt.moe/uboot/mediatek
-
-# 固件简要说明
-
-固件每天早上5点自动编译。
-
-固件信息里的时间为编译开始的时间，方便核对上游源码提交时间。
-
-MEDIATEK系列、QUALCOMMAX系列、ROCKCHIP系列、X86系列。
-
-# 目录简要说明
-
-workflows——自定义CI配置
-
-Scripts——自定义脚本
-
-Config——自定义配置
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=vikingyfy%2Fopenwrt-ci&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&legend=top-left" />
- </picture>
-</a>
+刷机后管理地址：http://10.10.0.100
